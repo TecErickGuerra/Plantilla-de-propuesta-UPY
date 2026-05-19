@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convocatorias - UPY</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img src="../assets/images/logo-horizontal-v1.png" alt="Logo UPY Horizontal" /></a>
+            <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="alumnos.html">Alumnos</a>
+        <a href="docentes.html">Docentes</a>
+        <a href="carreras.html">Carreras</a>
+        <a href="vida_upy.html">Vida UPY</a>
+        <a href="admision.html">Admisión</a>
+        <a href="transparencia.html">Transparencia</a>
+        <a href="vinculacion.html">Vinculación</a>
+        <a href="convocatorias.html">Convocatorias</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Convocatorias y becas</h1>
+        <p>Publica anuncios sobre becas, convocatorias y noticias relevantes con imagen adjunta para toda la comunidad.</p>
+      </div>
+    </section>
+
+    <section class="container dashboard-section">
+      <div id="access-warning" class="alert-box" style="display: none;"></div>
+      <div class="dashboard-panel">
+        <h2>Nuevo anuncio</h2>
+        <form id="announcement-form">
+          <input type="hidden" id="announcement-id" name="id" />
+          <div class="form-group">
+            <label for="title">Título</label>
+            <input type="text" id="title" name="title" placeholder="Ej. Beca de investigación abierta" required />
+          </div>
+          <div class="form-group">
+            <label for="content">Descripción</label>
+            <textarea id="content" name="content" rows="5" placeholder="Escribe el mensaje del anuncio..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="image">Imagen</label>
+            <input type="file" id="image" name="image" accept="image/*" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Publicar anuncio</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-secondary" style="display:none;">Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="announcement-list">
+        <h2>Anuncios publicados</h2>
+        <div id="announcements" class="announcement-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 UPY. Todos los derechos reservados.</p>
+      <p>Panel de convocatoria con publicación local para demostración.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
