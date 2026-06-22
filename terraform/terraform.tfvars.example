@@ -1,0 +1,11 @@
+# Copia este archivo a un archivo llamado 'terraform.tfvars' en este mismo directorio 
+# y cambia los valores con los datos reales de tu proyecto.
+
+# El ID del proyecto de Google Cloud / Firebase
+project_id = "nombre-de-tu-proyecto-gcp"
+
+# El nombre único que quieres para tu subdominio de Firebase Hosting: https://tu-nombre-de-sitio.web.app
+site_id    = "nombre-de-tu-sitio-hosting"
+
+# Opcional: región para los recursos
+region     = "us-central1"

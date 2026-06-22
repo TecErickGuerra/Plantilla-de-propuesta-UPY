@@ -1,0 +1,107 @@
+[debug] [2026-06-20T00:06:27.041Z] ----------------------------------------------------------------------
+[debug] [2026-06-20T00:06:27.043Z] Command:       D:\node.exe C:\Users\Usuario\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-06-20T00:06:27.043Z] CLI Version:   15.22.0
+[debug] [2026-06-20T00:06:27.044Z] Platform:      win32
+[debug] [2026-06-20T00:06:27.044Z] Node Version:  v22.19.0
+[debug] [2026-06-20T00:06:27.044Z] Detected Agent: unknown
+[debug] [2026-06-20T00:06:27.044Z] Time:          Fri Jun 19 2026 18:06:27 GMT-0600 (hora estándar central)
+[debug] [2026-06-20T00:06:27.044Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\Usuario\OneDrive - Instituto Tecnológico de Software\Escritorio\ProyectosUPY\PlantillaPropuesta_UPY
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-06-20T00:07:02.684Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-20T00:07:02.684Z] > authorizing via signed-in user (erickguerratsw@gmail.com)
+[debug] [2026-06-20T00:07:02.686Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:02.686Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:02.688Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/plantilla-upy [none]
+[debug] [2026-06-20T00:07:03.146Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/plantilla-upy 200
+[debug] [2026-06-20T00:07:03.147Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/plantilla-upy {"projectId":"plantilla-upy","projectNumber":"993916905391","displayName":"Plantilla UPY","name":"projects/plantilla-upy","resources":{"hostingSite":"plantilla-upy"},"state":"ACTIVE","etag":"1_a247315b-ec23-43d2-980d-de187ed0bf80"}
+[info] i  Using project plantilla-upy (Plantilla UPY) . 
+[info] 
+=== Firestore Setup
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-06-20T00:07:03.165Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:03.165Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:03.165Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases [none]
+[debug] [2026-06-20T00:07:03.747Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases 200
+[debug] [2026-06-20T00:07:03.748Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases {"databases":[{"name":"projects/plantilla-upy/databases/(default)","uid":"172ee8fd-7287-4221-8760-677cbd23bf01","createTime":"2026-06-20T00:05:52.786924Z","updateTime":"2026-06-20T00:05:52.786924Z","locationId":"northamerica-south1","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-06-20T00:05:52.786924Z","appEngineIntegrationMode":"DISABLED","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IIn8k4PDlJUDMMrmwOPClJUD"}]}
+[info] 
+[info] Firestore Security Rules allow you to define how and when to allow
+[info] requests. You can keep these rules in your project directory
+[info] and publish them with firebase deploy.
+[info] 
+[debug] [2026-06-20T00:07:03.750Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:03.750Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:03.750Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/plantilla-upy/releases pageSize=10&pageToken=
+[debug] [2026-06-20T00:07:03.953Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/plantilla-upy/releases 200
+[debug] [2026-06-20T00:07:03.953Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/plantilla-upy/releases {"releases":[{"name":"projects/plantilla-upy/releases/cloud.firestore","rulesetName":"projects/plantilla-upy/rulesets/acc64a0f-77f0-431e-b313-fd35b178b88c","createTime":"2026-06-20T00:05:53.605861Z","updateTime":"2026-06-20T00:06:09.679619Z"}]}
+[debug] [2026-06-20T00:07:03.954Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:03.954Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:07:03.955Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/plantilla-upy/rulesets/acc64a0f-77f0-431e-b313-fd35b178b88c [none]
+[debug] [2026-06-20T00:07:04.067Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/plantilla-upy/rulesets/acc64a0f-77f0-431e-b313-fd35b178b88c 200
+[debug] [2026-06-20T00:07:04.067Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/plantilla-upy/rulesets/acc64a0f-77f0-431e-b313-fd35b178b88c [omitted]
+[info] i  Downloaded the existing Firestore Security Rules from the Firebase console 
+[info] i  firestore.rules is unchanged 
+[info] 
+[info] Firestore indexes allow you to perform complex queries while
+[info] maintaining performance that scales with the size of the result
+[info] set. You can keep index definitions in your project directory
+[info] and publish them with firebase deploy.
+[info] 
+[debug] [2026-06-20T00:08:09.995Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:08:09.995Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:08:09.995Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:08:09.995Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:08:09.995Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases/(default)/collectionGroups/-/indexes [none]
+[debug] [2026-06-20T00:08:09.997Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* [none]
+[debug] [2026-06-20T00:08:10.283Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases/(default)/collectionGroups/-/indexes 200
+[debug] [2026-06-20T00:08:10.284Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases/(default)/collectionGroups/-/indexes {}
+[debug] [2026-06-20T00:08:10.396Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* 200
+[debug] [2026-06-20T00:08:10.397Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/plantilla-upy/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* {"fields":[{"name":"projects/plantilla-upy/databases/(default)/collectionGroups/__default__/fields/*","indexConfig":{"indexes":[{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","order":"ASCENDING"}],"state":"READY"},{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","order":"DESCENDING"}],"state":"READY"},{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","arrayConfig":"CONTAINS"}],"state":"READY"}]}}]}
+[info] i  Downloaded the existing Firestore indexes from the Firebase console 
+[info] +  Wrote firestore.indexes.json 
+[info] 
+=== Hosting Setup
+[debug] [2026-06-20T00:08:10.408Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:08:10.408Z] Checked if tokens are valid: true, expires at: 1781916371852
+[debug] [2026-06-20T00:08:10.408Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/plantilla-upy [none]
+[debug] [2026-06-20T00:08:10.669Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/plantilla-upy 200
+[debug] [2026-06-20T00:08:10.669Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/plantilla-upy {"projectId":"plantilla-upy","projectNumber":"993916905391","displayName":"Plantilla UPY","name":"projects/plantilla-upy","resources":{"hostingSite":"plantilla-upy"},"state":"ACTIVE","etag":"1_a247315b-ec23-43d2-980d-de187ed0bf80"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[info] 
+[info] i  Detected a .git folder at C:\Users\Usuario\OneDrive - Instituto Tecnológico de Software\Escritorio\ProyectosUPY\PlantillaPropuesta_UPY 
+[info] i  Authorizing with GitHub to upload your service account to a GitHub repository's secrets store. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://github.com/login/oauth/authorize?client_id=89cf50f02ac6aaed3484&state=905162374&redirect_uri=http%3A%2F%2Flocalhost%3A9005&scope=read%3Auser%20repo%20public_repo
+[info] 
+[info] Waiting for authentication...
+[debug] [2026-06-20T00:09:27.377Z] Error: spawn cmd ENOENT
+    at ChildProcess._handle.onexit (node:internal/child_process:285:19)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[error] 
+[error] Error: An unexpected error has occurred.
