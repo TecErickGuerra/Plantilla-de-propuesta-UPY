@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,12 +11,1036 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="../css/styles.css" />
+
+  <style>
+    /* ===== ESTADÍAS: SECCIÓN ===== */
+    .estadias-section {
+      margin-block: 3rem;
+    }
+
+    .estadias-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .estadias-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+    }
+
+    .estadias-header p {
+      color: #555;
+      font-size: 1rem;
+    }
+
+    /* ===== TABS ===== */
+    .estadias-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 3px solid #e0e0e0;
+      margin-bottom: 2rem;
+    }
+
+    .estadias-tab {
+      padding: 0.75rem 2rem;
+      font-family: var(--font-primary);
+      font-weight: 700;
+      font-size: 1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -3px;
+      cursor: pointer;
+      color: #777;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      letter-spacing: 0.03em;
+    }
+
+    .estadias-tab:hover {
+      color: var(--purple);
+    }
+
+    .estadias-tab.active {
+      color: var(--purple);
+      border-bottom-color: var(--orange);
+    }
+
+    /* ===== PANELS ===== */
+    .estadias-panel {
+      animation: fadeIn 0.25s ease;
+    }
+
+    .estadias-panel.hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-title {
+      font-size: 1.2rem;
+      color: var(--purple);
+      margin-bottom: 1.6rem;
+      font-weight: 700;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.2rem 1.4rem;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+      position: relative;
+    }
+
+    .timeline-item:hover {
+      background: #f8f2ff;
+    }
+
+    /* línea vertical entre pasos */
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: calc(1.4rem + 20px);
+      top: calc(1.2rem + 40px);
+      width: 2px;
+      height: calc(100% - 1.2rem - 40px + 1.2rem);
+      background: #e0c8ff;
+    }
+
+    .timeline-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(93, 12, 139, 0.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-body {
+      flex: 1;
+    }
+
+    .timeline-body strong {
+      display: block;
+      font-size: 1rem;
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-body p {
+      font-size: 0.92rem;
+      color: #555;
+      line-height: 1.55;
+    }
+
+    /* último paso resaltado en naranja */
+    .timeline-item:last-child .timeline-num {
+      background: var(--orange);
+      color: #000;
+      box-shadow: 0 4px 12px rgba(255, 163, 0, 0.35);
+    }
+
+    @media (max-width: 600px) {
+      .estadias-tab {
+        padding: 0.65rem 1.2rem;
+        font-size: 0.92rem;
+      }
+    }
+
+    /* ===== BOLSA DE TRABAJO ===== */
+    .bolsa-section {
+      margin-block: 3rem 4rem;
+    }
+
+    .bolsa-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .bolsa-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+    }
+
+    .bolsa-header p {
+      color: #555;
+      font-size: 1rem;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    .vacantes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.4rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .vacante-card {
+      background: #fff;
+      border: 1px solid #e4d8f5;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: box-shadow 0.22s ease, transform 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vacante-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--purple);
+      border-radius: 16px 0 0 16px;
+    }
+
+    .vacante-card:hover {
+      box-shadow: 0 10px 28px rgba(93, 12, 139, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .vacante-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .badge-tiempo-completo {
+      background: #eaf4ff;
+      color: #1565c0;
+    }
+
+    .badge-practicas {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .badge-remoto {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .badge-hibrido {
+      background: #f3e5f5;
+      color: #6a1b9a;
+    }
+
+    .vacante-puesto {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      line-height: 1.3;
+    }
+
+    .vacante-empresa {
+      font-size: 0.93rem;
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .vacante-detalles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .vacante-detalles span::before {
+      margin-right: 0.25rem;
+    }
+
+    .vacante-desc {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .vacante-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.3rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .vacante-carrera {
+      font-size: 0.8rem;
+      color: #888;
+    }
+
+    .btn-postular {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-postular:hover {
+      background: #47106a;
+      transform: translateY(-1px);
+    }
+
+    .bolsa-cta {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(93, 12, 139, 0.07), rgba(255, 163, 0, 0.08));
+      border: 1px solid #e4d8f5;
+      border-radius: 18px;
+      padding: 2.2rem 1.5rem;
+    }
+
+    .bolsa-cta h3 {
+      font-size: 1.2rem;
+      color: var(--purple);
+      margin-bottom: 0.6rem;
+    }
+
+    .bolsa-cta p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-bolsa-externa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #000;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-bolsa-externa:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    /* ===== BARRA DE ANUNCIO MEJORADA ===== */
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(100%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .barra-anuncio {
+      background: linear-gradient(90deg, var(--purple) 0%, #7b1fa2 50%, #4a148c 100%);
+      color: #fff;
+      padding: 0;
+      font-family: var(--font-primary);
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(93, 12, 139, 0.35);
+      animation: slideDown 0.45s ease both;
+      transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+      max-height: 80px;
+    }
+
+    .barra-anuncio.cerrada {
+      max-height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Franja naranja decorativa en la parte superior */
+    .barra-anuncio::before {
+      content: '';
+      display: block;
+      height: 3px;
+      background: var(--orange);
+      width: 100%;
+    }
+
+    .barra-anuncio-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.6rem 3.5rem 0.6rem 1rem;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    /* Ticker de texto animado */
+    .barra-ticker-wrap {
+      flex: 1;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .barra-ticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+
+    .barra-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    .barra-ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .barra-ticker-sep {
+      color: var(--orange);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    /* Etiqueta "NUEVO" */
+    .barra-badge {
+      background: var(--orange);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Botón CTA dentro de la barra */
+    .barra-cta-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.38rem 1rem;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .barra-cta-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.88;
+    }
+
+    /* Botón cerrar */
+    .barra-anuncio .cerrar {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-40%);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+      line-height: 1;
+      transition: background 0.18s ease;
+      padding: 0;
+    }
+
+    .barra-anuncio .cerrar:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      .barra-ticker {
+        animation-duration: 14s;
+      }
+
+      .barra-badge {
+        display: none;
+      }
+    }
+
+    /* ===== SECCIÓN SELECTOR DE ROL ===== */
+    .rol-selector-section {
+      margin-block: 4rem;
+      padding: 3.5rem 2rem;
+      background: linear-gradient(135deg, rgba(93, 12, 139, 0.03) 0%, rgba(255, 163, 0, 0.03) 100%);
+      border: 1px solid #efe5fc;
+      border-radius: 24px;
+      font-family: var(--font-primary);
+    }
+
+    .rol-selector-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .rol-selector-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--purple);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    .rol-selector-header p {
+      color: #666;
+      font-size: 1rem;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    .rol-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    .rol-card {
+      background: #fff;
+      border: 1px solid #e2d4f3;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 4px 15px rgba(93, 12, 139, 0.03);
+    }
+
+    .rol-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(93, 12, 139, 0.08);
+      border-color: var(--purple);
+    }
+
+    .rol-card-icon {
+      font-size: 3.2rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .rol-card:hover .rol-card-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .rol-card h3 {
+      font-size: 1.3rem;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .rol-card p {
+      color: #555;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .btn-rol-alumno,
+    .btn-rol-docente {
+      width: 100%;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-rol-alumno {
+      background: var(--purple);
+      color: #fff;
+      border: 2px solid var(--purple);
+    }
+
+    .btn-rol-alumno:hover {
+      background: #47106a;
+      border-color: #47106a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(93, 12, 139, 0.2);
+    }
+
+    .btn-rol-docente {
+      background: transparent;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+    }
+
+    .btn-rol-docente:hover {
+      background: var(--purple);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(93, 12, 139, 0.2);
+    }
+
+    /* ===== COSTOS Y CUOTAS ===== */
+    .costos-section {
+      margin-block: 4rem;
+      font-family: var(--font-primary);
+    }
+
+    .costos-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .costos-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .costos-header p {
+      color: #555;
+      font-size: 1rem;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .costos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .costo-card {
+      background: #fff;
+      border: 1px solid #e4d8f5;
+      border-radius: 16px;
+      padding: 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      box-shadow: 0 4px 15px rgba(93, 12, 139, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .costo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(93, 12, 139, 0.08);
+    }
+
+    .costo-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-bottom: 2px solid #f3effa;
+      padding-bottom: 0.8rem;
+    }
+
+    .costo-card-icon {
+      font-size: 1.8rem;
+      color: var(--orange);
+    }
+
+    .costo-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    .costo-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      flex: 1;
+    }
+
+    .costo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 0.4rem;
+      border-bottom: 1px dashed #f0eaf7;
+    }
+
+    .costo-item:last-child {
+      border-bottom: none;
+    }
+
+    .costo-name {
+      font-size: 0.95rem;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .costo-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    /* Beca destacar */
+    .beca-card {
+      background: linear-gradient(135deg, var(--purple) 0%, #4a148c 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2.2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 8px 24px rgba(93, 12, 139, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .beca-card::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 163, 0, 0.08);
+      border-radius: 50%;
+      top: -150px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .beca-icon {
+      font-size: 3.5rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 1rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .beca-content {
+      flex: 1;
+    }
+
+    .beca-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.3rem 0.8rem;
+      border-radius: 99px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .beca-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+
+    .beca-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #e0caff;
+    }
+
+    .costos-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    .costos-note a {
+      color: var(--purple);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .beca-card {
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 1.8rem;
+        text-align: center;
+      }
+
+      .beca-icon {
+        font-size: 2.8rem;
+        padding: 0.8rem;
+      }
+
+      .rol-selector-section {
+        padding: 2.5rem 1.2rem;
+        margin-block: 2.5rem;
+      }
+
+      .rol-card {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    /* ===== CONTROL ESCOLAR ===== */
+    .control-escolar {
+      margin-block: 4rem;
+      font-family: var(--font-primary);
+    }
+
+    .control-escolar-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .control-escolar-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .control-escolar-header p {
+      color: #555;
+      font-size: 1rem;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .control-escolar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .control-escolar-card {
+      background: #fff;
+      border: 1px solid #e4d8f5;
+      border-radius: 16px;
+      padding: 2rem 1.8rem;
+      display: flex;
+      gap: 1.2rem;
+      box-shadow: 0 4px 15px rgba(93, 12, 139, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .control-escolar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(93, 12, 139, 0.08);
+      border-color: var(--purple);
+    }
+
+    .control-escolar-icon {
+      font-size: 2.2rem;
+      color: var(--purple);
+      background: #f4ecfc;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .control-escolar-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .control-escolar-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .control-escolar-desc {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.55;
+    }
+
+    /* Reglamento CTA block */
+    .reglamento-cta {
+      background: linear-gradient(135deg, rgba(255, 163, 0, 0.08) 0%, rgba(93, 12, 139, 0.08) 100%);
+      border: 1px dashed var(--purple);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .reglamento-content {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    .reglamento-icon {
+      font-size: 2.8rem;
+      background: #fff;
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(93, 12, 139, 0.08);
+      flex-shrink: 0;
+    }
+
+    .reglamento-content h3 {
+      font-size: 1.25rem;
+      color: var(--purple);
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+
+    .reglamento-content p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .btn-reglamento {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(93, 12, 139, 0.15);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-reglamento:hover {
+      background: #47106a;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .reglamento-cta {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.8rem;
+        gap: 1.2rem;
+      }
+
+      .reglamento-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .btn-reglamento {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="../index.html" class="logo"><img src="../assets/images/logo-horizontal-v1.png" alt="Logo UPY Horizontal"/></a>
-                  <nav class="main-nav">
+      <a href="../index.html" class="logo"><img src="../assets/images/logo-horizontal-v1.png"
+          alt="Logo UPY Horizontal" /></a>
+      <nav class="main-nav">
         <a href="../index.html">Inicio</a>
         <a href="alumnos.html">Alumnos</a>
         <a href="docentes.html">Docentes</a>
@@ -51,15 +1076,550 @@
         <p>Proyectos, talleres y espacios para crecer profesional y personalmente.</p>
       </article>
     </section>
+
+    <!-- ===== SECCIÓN: ESTADÍAS PROFESIONALES ===== -->
+    <section class="estadias-section container" id="estadias">
+      <div class="estadias-header">
+        <h2>Estadías Profesionales</h2>
+        <p>Conoce el proceso para realizar la aplicación de tus competencias como alumno en un entorno laboral según tu
+          nivel de estudio.</p>
+      </div>
+
+      <!-- Pestañas -->
+      <div class="estadias-tabs" role="tablist" aria-label="Modalidades de estadía">
+        <button class="estadias-tab active" id="tab-tsu" role="tab" aria-selected="true" aria-controls="panel-tsu"
+          onclick="switchTab('tsu')">
+          TSU
+        </button>
+        <button class="estadias-tab" id="tab-ing" role="tab" aria-selected="false" aria-controls="panel-ing"
+          onclick="switchTab('ing')">
+          Ingeniería
+        </button>
+      </div>
+
+      <!-- Panel TSU -->
+      <div class="estadias-panel" id="panel-tsu" role="tabpanel" aria-labelledby="tab-tsu">
+        <h3 class="panel-title">Proceso de Estadía &mdash; TSU</h3>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-num">1</span>
+            <div class="timeline-body">
+              <strong>Publicación de convocatoria</strong>
+              <p>La coordinación emite la convocatoria oficial con las fechas y requisitos del periodo de estadía.
+                Enlace sitio web: <a href="https://www.upy.edu.mx">https://www.upy.edu.mx</a></p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">2</span>
+            <div class="timeline-body">
+              <strong>Registro y evaluación de proyectos</strong>
+              <p>El alumno registra su propuesta de proyecto ante la empresa receptora y la institución.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">3</span>
+            <div class="timeline-body">
+              <strong>Aprobación de proyectos</strong>
+              <p>El comité académico revisa y aprueba los proyectos que cumplen con los lineamientos establecidos.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">4</span>
+            <div class="timeline-body">
+              <strong>Periodo de estadía profesional</strong>
+              <p>El alumno desarrolla el proyecto en la empresa durante el periodo establecido en el programa.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">5</span>
+            <div class="timeline-body">
+              <strong>Formalización de proyecto</strong>
+              <p>Se suscriben los convenios y documentos formales entre la empresa, el alumno y la institución.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">6</span>
+            <div class="timeline-body">
+              <strong>Carta de terminación</strong>
+              <p>La empresa emite la carta que certifica la conclusión satisfactoria de la estadía.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">7</span>
+            <div class="timeline-body">
+              <strong>Notificación de proyectos acreditados</strong>
+              <p>La institución comunica oficialmente los proyectos que han sido acreditados correctamente.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">8</span>
+            <div class="timeline-body">
+              <strong>Solicitud de carta de liberación</strong>
+              <p>El alumno solicita la carta de liberación una vez acreditada su estadía profesional.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">9</span>
+            <div class="timeline-body">
+              <strong>Inicio de proceso de egreso y titulación</strong>
+              <p>Con la estadía concluida, el alumno da inicio al trámite formal de egreso y titulación.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Panel Ingeniería -->
+      <div class="estadias-panel hidden" id="panel-ing" role="tabpanel" aria-labelledby="tab-ing">
+        <h3 class="panel-title">Proceso de Estadía &mdash; Ingeniería</h3>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-num">1</span>
+            <div class="timeline-body">
+              <strong>Publicación de convocatoria</strong>
+              <p>La coordinación emite la convocatoria oficial con las fechas y requisitos del periodo de estadía.
+                Enlace sitio web: <a href="https://www.upy.edu.mx">https://www.upy.edu.mx</a></p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">2</span>
+            <div class="timeline-body">
+              <strong>Registro y evaluación de proyectos</strong>
+              <p>Se solicita el registro de uno o más proyectos, además de nombrar a una persona responsable por cada
+                uno.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">3</span>
+            <div class="timeline-body">
+              <strong>Aprobación de proyectos</strong>
+              <p>El comité académico revisa y aprueba los proyectos para ser publicados y reconocidos.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">4</span>
+            <div class="timeline-body">
+              <strong>Periodo de estadía profesional</strong>
+              <p>El alumno se reporta directamente con la persona designada en la organización para ser evaluado.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">5</span>
+            <div class="timeline-body">
+              <strong>Formalización de proyecto</strong>
+              <p>Se descarga la carta de formalización desde PICE para ser firmada y subirla al sistema.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">6</span>
+            <div class="timeline-body">
+              <strong>Carta de terminación</strong>
+              <p>La empresa emite la carta membretada firmada por la persona responsable del proyecto sin marcas de
+                agua.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">7</span>
+            <div class="timeline-body">
+              <strong>Notificación de proyectos acreditados</strong>
+              <p>La institución comunica oficialmente los proyectos que han sido acreditados correctamente.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">8</span>
+            <div class="timeline-body">
+              <strong>Solicitud de carta de liberación</strong>
+              <p>El alumno sube la carta de terminación validada a la PÏCE y carta de liberación.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">9</span>
+            <div class="timeline-body">
+              <strong>Inicio de proceso de egreso y titulación</strong>
+              <p>Con la estadía concluida, el alumno da inicio a los trámites formales de egreso y titulación.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- ===== FIN SECCIÓN ESTADÍAS ===== -->
+
+    <!-- ===== SECCIÓN: BOLSA DE TRABAJO ===== -->
+    <section class="bolsa-section container" id="bolsa-trabajo">
+      <div class="bolsa-header">
+        <h2>Bolsa de Trabajo</h2>
+        <p>Encuentra oportunidades laborales y de prácticas profesionales en empresas vinculadas con UPY. Explora las
+          vacantes disponibles según tu carrera e intereses.</p>
+      </div>
+
+      <!-- Vacantes de ejemplo -->
+      <div class="vacantes-grid">
+
+        <!-- Vacante 1 -->
+        <article class="vacante-card">
+          <span class="vacante-badge badge-tiempo-completo">🏢 Tiempo completo</span>
+          <p class="vacante-puesto">Desarrollador de Software Jr.</p>
+          <p class="vacante-empresa">TechSolutions Mérida</p>
+          <div class="vacante-detalles">
+            <span>📍 Mérida, Yucatán</span>
+            <span>💰 $8,000 – $12,000 MXN</span>
+          </div>
+          <p class="vacante-desc">Desarrollo y mantenimiento de aplicaciones web. Se requieren conocimientos en
+            JavaScript, HTML/CSS y bases de datos relacionales.</p>
+          <div class="vacante-footer">
+            <span class="vacante-carrera">Ing. en Datos e IA · Ing. en Sistemas</span>
+            <a href="https://bolsa-de-trabajo-upy.lovable.app/" target="_blank" rel="noopener" class="btn-postular">Ver
+              más</a>
+          </div>
+        </article>
+
+        <!-- Vacante 2 -->
+        <article class="vacante-card">
+          <span class="vacante-badge badge-practicas">🎓 Prácticas profesionales</span>
+          <p class="vacante-puesto">Analista de Ciberseguridad (Practicante)</p>
+          <p class="vacante-empresa">Grupo Financiero del Sureste</p>
+          <div class="vacante-detalles">
+            <span>📍 Mérida, Yucatán</span>
+            <span>💰 Apoyo económico</span>
+          </div>
+          <p class="vacante-desc">Apoyo en monitoreo de redes, análisis de vulnerabilidades y elaboración de reportes de
+            seguridad bajo supervisión del área de TI.</p>
+          <div class="vacante-footer">
+            <span class="vacante-carrera">Ing. en Ciberseguridad</span>
+            <a href="https://bolsa-de-trabajo-upy.lovable.app/" target="_blank" rel="noopener" class="btn-postular">Ver
+              más</a>
+          </div>
+        </article>
+
+        <!-- Vacante 3 -->
+        <article class="vacante-card">
+          <span class="vacante-badge badge-remoto">🌐 Remoto</span>
+          <p class="vacante-puesto">Especialista en Inteligencia Artificial</p>
+          <p class="vacante-empresa">DataCore Labs</p>
+          <div class="vacante-detalles">
+            <span>📍 100% Remoto</span>
+            <span>💰 $14,000 – $20,000 MXN</span>
+          </div>
+          <p class="vacante-desc">Diseño e implementación de modelos de Machine Learning para proyectos de análisis
+            predictivo en el sector retail y logística.</p>
+          <div class="vacante-footer">
+            <span class="vacante-carrera">Ing. en Datos e IA</span>
+            <a href="https://bolsa-de-trabajo-upy.lovable.app/" target="_blank" rel="noopener" class="btn-postular">Ver
+              más</a>
+          </div>
+        </article>
+
+        <!-- Vacante 4 -->
+        <article class="vacante-card">
+          <span class="vacante-badge badge-hibrido">🔀 Híbrido</span>
+          <p class="vacante-puesto">Técnico en Robótica Industrial</p>
+          <p class="vacante-empresa">Automatización Peninsular S.A.</p>
+          <div class="vacante-detalles">
+            <span>📍 Mérida, Yucatán</span>
+            <span>💰 $10,000 – $15,000 MXN</span>
+          </div>
+          <p class="vacante-desc">Programación y mantenimiento de celdas robóticas en planta de manufactura. Experiencia
+            con PLC y sistemas embebidos deseable.</p>
+          <div class="vacante-footer">
+            <span class="vacante-carrera">Ing. en Robótica · Ing. en Sistemas Embebidos</span>
+            <a href="https://bolsa-de-trabajo-upy.lovable.app/" target="_blank" rel="noopener" class="btn-postular">Ver
+              más</a>
+          </div>
+        </article>
+
+        <!-- Vacante 5 -->
+        <article class="vacante-card">
+          <span class="vacante-badge badge-practicas">🎓 Prácticas profesionales</span>
+          <p class="vacante-puesto">Soporte TI y Redes (Practicante)</p>
+          <p class="vacante-empresa">Municipio de Mérida – DGTIC</p>
+          <div class="vacante-detalles">
+            <span>📍 Mérida, Yucatán</span>
+            <span>💰 Apoyo económico</span>
+          </div>
+          <p class="vacante-desc">Apoyo en la administración de equipos, redes LAN/WAN y soporte a usuarios internos
+            dentro de la dirección de tecnología municipal.</p>
+          <div class="vacante-footer">
+            <span class="vacante-carrera">Ing. en Ciberseguridad · Ing. en Sistemas</span>
+            <a href="https://bolsa-de-trabajo-upy.lovable.app/" target="_blank" rel="noopener" class="btn-postular">Ver
+              más</a>
+          </div>
+        </article>
+
+        <!-- Vacante 6 -->
+        <article class="vacante-card">
+          <span class="vacante-badge badge-tiempo-completo">🏢 Tiempo completo</span>
+          <p class="vacante-puesto">Ingeniero de Sistemas Embebidos</p>
+          <p class="vacante-empresa">Soluciones Electrónicas del SE</p>
+          <div class="vacante-detalles">
+            <span>📍 Mérida, Yucatán</span>
+            <span>💰 $12,000 – $18,000 MXN</span>
+          </div>
+          <p class="vacante-desc">Desarrollo de firmware para dispositivos IoT y sistemas de control embebido. Dominio
+            de C/C++ y protocolos de comunicación serial requerido.</p>
+          <div class="vacante-footer">
+            <span class="vacante-carrera">Ing. en Sistemas Embebidos</span>
+            <a href="https://bolsa-de-trabajo-upy.lovable.app/" target="_blank" rel="noopener" class="btn-postular">Ver
+              más</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- CTA hacia el portal externo -->
+      <div class="bolsa-cta">
+        <h3>¿Buscas más oportunidades?</h3>
+        <p>Accede al portal oficial de Bolsa de Trabajo de UPY para consultar todas las vacantes activas, filtrar por
+          carrera o modalidad y postularte directamente.</p>
+        <a href="https://bolsa-de-trabajo-upy.lovable.app/" target="_blank" rel="noopener" class="btn-bolsa-externa">
+          🔗 Ir a la Bolsa de Trabajo UPY
+        </a>
+      </div>
+    </section>
+    <!-- ===== FIN SECCIÓN BOLSA DE TRABAJO ===== -->
+
+    <!-- ===== SECCIÓN SELECTOR DE ROL ===== -->
+    <section class="rol-selector-section container">
+      <div class="rol-selector-header">
+        <h2>¿Cuál es tu rol en la universidad?</h2>
+        <p>Selecciona tu perfil para acceder a la información y recursos diseñados a tu medida.</p>
+      </div>
+      <div class="rol-selector-grid">
+        <!-- Tarjeta Alumno -->
+        <div class="rol-card card-alumno">
+          <div class="rol-card-icon">🎓</div>
+          <h3>Estudiante UPY</h3>
+          <p>Consulta tus estadías, convocatorias vigentes, bolsa de trabajo y apoyos académicos para tu crecimiento
+            profesional.</p>
+          <a href="alumnos.html" class="btn btn-rol-alumno">Soy Alumno</a>
+        </div>
+
+        <!-- Tarjeta Docente -->
+        <div class="rol-card card-docente">
+          <div class="rol-card-icon">👨‍🏫</div>
+          <h3>Docente UPY</h3>
+          <p>Accede a herramientas pedagógicas, convocatorias especiales, biblioteca de recursos y gestión de
+            asignaturas.</p>
+          <a href="docentes.html" class="btn btn-rol-docente">Soy Docente</a>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIN SECCIÓN SELECTOR DE ROL ===== -->
+
+    <!-- ===== SECCIÓN: COSTOS Y CUOTAS ESCOLARES ===== -->
+    <section class="costos-section container" id="costos">
+      <div class="costos-header">
+        <h2>Costos y Cuotas Escolares</h2>
+        <p>En la UPY ofrecemos educación pública de alta calidad con cuotas sumamente accesibles y transparentes para
+          todos nuestros estudiantes.</p>
+      </div>
+
+      <div class="costos-grid">
+        <!-- Tarjeta 1: Admisión y Proceso de Ingreso -->
+        <article class="costo-card">
+          <div class="costo-card-header">
+            <span class="costo-card-icon">📝</span>
+            <h3 class="costo-card-title">Proceso de Ingreso</h3>
+          </div>
+          <div class="costo-items">
+            <div class="costo-item">
+              <span class="costo-name">Examen de Admisión</span>
+              <span class="costo-value">$764 MXN <small style="font-weight: normal; color: #777;">(Único)</small></span>
+            </div>
+            <div class="costo-item">
+              <span class="costo-name">Curso Propedéutico</span>
+              <span class="costo-value">$2,500 MXN <small
+                  style="font-weight: normal; color: #777;">(Aprox.)</small></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Inscripción y Colegiatura -->
+        <article class="costo-card">
+          <div class="costo-card-header">
+            <span class="costo-card-icon">🎓</span>
+            <h3 class="costo-card-title">Inscripción y Mensualidad</h3>
+          </div>
+          <div class="costo-items">
+            <div class="costo-item">
+              <span class="costo-name">Inscripción Cuatrimestral</span>
+              <span class="costo-value">$544 MXN</span>
+            </div>
+            <div class="costo-item">
+              <span class="costo-name">Colegiatura Mensual</span>
+              <span class="costo-value">$544 MXN</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Servicios y Trámites -->
+        <article class="costo-card">
+          <div class="costo-card-header">
+            <span class="costo-card-icon">📄</span>
+            <h3 class="costo-card-title">Trámites y Servicios</h3>
+          </div>
+          <div class="costo-items">
+            <div class="costo-item">
+              <span class="costo-name">Credencial Escolar</span>
+              <span class="costo-value">$115 MXN</span>
+            </div>
+            <div class="costo-item">
+              <span class="costo-name">Constancia de Estudios</span>
+              <span class="costo-value">$73 MXN</span>
+            </div>
+            <div class="costo-item">
+              <span class="costo-name">Examen Extraordinario</span>
+              <span class="costo-value">$147 MXN</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tarjeta Destacada: Beca Mujeres STEM -->
+      <div class="beca-card">
+        <div class="beca-icon">👩‍💻</div>
+        <div class="beca-content">
+          <span class="beca-badge">Apoyo Histórico</span>
+          <h3 class="beca-title">Beca del 100% para Mujeres en STEM</h3>
+          <p class="beca-desc">Con el fin de impulsar la participación de las mujeres en áreas de ciencia y tecnología,
+            todas las alumnas admitidas en cualquier ingeniería de la UPY cuentan con una beca del 100% en inscripción y
+            colegiaturas mensuales durante toda su carrera profesional.</p>
+        </div>
+      </div>
+
+      <p class="costos-note">
+        *Las cuotas están sujetas a cambios autorizados por la Junta de Gobierno. Para dudas o confirmaciones de pagos,
+        por favor comunícate a Control Escolar al teléfono <strong>999 316 7153</strong> o checa el siguiente catalogo
+        de costos de ciclo escolar <a
+          href=https://www.university.upy.edu.mx/web/content/5351?unique=ef142f4760233ea4fdadc7334e1b1717bbb09566>https://www.university.upy.edu.mx/web/content/5351?unique=ef142f4760233ea4fdadc7334e1b1717bbb09566</a>.
+      </p>
+    </section>
+    <!-- ===== FIN SECCIÓN COSTOS Y CUOTAS ESCOLARES ===== -->
+
+    <!-- ===== SECCIÓN: CONTROL ESCOLAR ===== -->
+    <section class="control-escolar container" id="control-escolar">
+      <div class="control-escolar-header">
+        <h2>Control Escolar</h2>
+        <p>Gestiona tus trámites administrativos, solicita documentación y consulta la normativa vigente de la
+          institución.</p>
+      </div>
+
+      <div class="control-escolar-grid">
+        <!-- Servicio 1 -->
+        <article class="control-escolar-card">
+          <div class="control-escolar-icon">📇</div>
+          <div class="control-escolar-content">
+            <h3 class="control-escolar-title">Constancias y Credenciales</h3>
+            <p class="control-escolar-desc">Solicita tus constancias de estudios, credenciales escolares y procesos de
+              reingreso en la ventanilla única.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 2 -->
+        <article class="control-escolar-card">
+          <div class="control-escolar-icon">🎓</div>
+          <div class="control-escolar-content">
+            <h3 class="control-escolar-title">Documentos Oficiales</h3>
+            <p class="control-escolar-desc">Obtén certificados parciales, historial académico (kardex) y diplomas
+              oficiales para tus trámites personales.</p>
+          </div>
+        </article>
+
+        <!-- Servicio 3 -->
+        <article class="control-escolar-card">
+          <div class="control-escolar-icon">📤</div>
+          <div class="control-escolar-content">
+            <h3 class="control-escolar-title">Certificados de Bachillerato</h3>
+            <p class="control-escolar-desc">Entrega tu certificado original de bachillerato completo y legalizado para
+              regularizar tu expediente escolar.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Banner de Reglamento Académico -->
+      <div class="reglamento-cta">
+        <div class="reglamento-content">
+          <span class="reglamento-icon">📘</span>
+          <div>
+            <h3>Reglamento Académico Oficial</h3>
+            <p>Conoce los derechos, obligaciones y lineamientos que rigen tu trayectoria como estudiante en la UPY.</p>
+          </div>
+        </div>
+        <a href="https://ef7ca45d-16b6-4393-950c-6010b383e267.filesusr.com/ugd/ee6808_cc72abd4ac304caabebd524de3c14f00.pdf"
+          target="_blank" rel="noopener" class="btn-reglamento">
+          📥 Checar Reglamento (PDF)
+        </a>
+      </div>
+    </section>
+    <!-- ===== FIN SECCIÓN CONTROL ESCOLAR ===== -->
+
+    <!-- ===== Barra de anuncio mejorada ===== -->
+    <div class="barra-anuncio" id="BarraAnuncio" role="alert" aria-live="polite">
+      <div class="barra-anuncio-inner">
+        <span class="barra-badge">Nuevo</span>
+
+        <!-- Ticker con múltiples mensajes que se desplazan -->
+        <div class="barra-ticker-wrap">
+          <div class="barra-ticker">
+            <span class="barra-ticker-item">🚀 ¿Quieres formar parta de una competividad llena de profesionalistas
+              competitivos?</span>
+            <span class="barra-ticker-sep">&#9679;</span>
+            <span class="barra-ticker-item">🎓 ¿Te gustaria contribuir a la edificación de una sociedad que sea más
+              justa?</span>
+            <span class="barra-ticker-sep">&#9679;</span>
+            <span class="barra-ticker-item">🌐 Checa la página oficial de la DGUTyP para inscribirte y saber de nuestros
+              eventos!</span>
+          </div>
+        </div>
+
+        <a href="https://dgutyp.sep.gob.mx/" target="_blank" rel="noopener" class="barra-cta-link">
+          Más información &rarr;
+        </a>
+      </div>
+
+      <button class="cerrar" onclick="cerrarAnuncio()" aria-label="Cerrar anuncio">&times;</button>
+    </div>
+
+    <script>
+      function cerrarAnuncio() {
+        const barra = document.getElementById('BarraAnuncio');
+        barra.classList.add('cerrada');
+        // Eliminar del DOM después de la animación
+        setTimeout(() => barra.remove(), 400);
+      }
+    </script>
+
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <p>© 2026 UPY. Todos los derechos reservados.</p>
+      <p><b>Dirección:</b> Tablaje Catastral 7193. <b>Ubicación:</b> Carretera, Mérida. <b>Teléfono:</b> 999 316 7153
+      </p>
       <p>Colores: púrpura, naranja, gris; tipografía Montserrat.</p>
     </div>
   </footer>
 
   <script src="../js/script.js"></script>
+
+  <script>
+    function switchTab(tab) {
+      // Paneles y botones
+      const panels = document.querySelectorAll('.estadias-panel');
+      const tabs = document.querySelectorAll('.estadias-tab');
+
+      panels.forEach(p => p.classList.add('hidden'));
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+
+      const activePanel = document.getElementById('panel-' + tab);
+      const activeTab = document.getElementById('tab-' + tab);
+
+      activePanel.classList.remove('hidden');
+      activeTab.classList.add('active');
+      activeTab.setAttribute('aria-selected', 'true');
+    }
+  </script>
 </body>
+
 </html>
