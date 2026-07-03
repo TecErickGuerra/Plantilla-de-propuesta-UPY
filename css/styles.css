@@ -188,6 +188,94 @@ body {
   color: var(--purple);
 }
 
+.social-section {
+  background: linear-gradient(135deg, #f8f1fb 0%, #fff7e8 100%);
+  border: 1px solid rgba(93, 12, 139, 0.12);
+}
+
+.social-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--black);
+  background: var(--white);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(93, 12, 139, 0.14);
+}
+
+.social-card strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--purple);
+}
+
+.social-card small {
+  color: #555;
+}
+
+.social-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.social-card.facebook {
+  background: linear-gradient(135deg, #3b5998 0%, #4c6fb3 100%);
+}
+
+.social-card.facebook strong,
+.social-card.facebook small {
+  color: var(--white);
+}
+
+.social-card.instagram {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+}
+
+.social-card.instagram strong,
+.social-card.instagram small {
+  color: var(--white);
+}
+
+.social-card.linkedin {
+  background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+}
+
+.social-card.linkedin strong,
+.social-card.linkedin small {
+  color: var(--white);
+}
+
+.social-card.whatsapp {
+  background: linear-gradient(135deg, #5ce946 0%, #89d309 50%, #79f1d7 100%);
+}
+
+.social-card.whatsapp strong,
+.social-card.whatsapp small {
+  color: var(--white);
+}
+
 .site-footer {
   background: var(--black);
   color: #fff;
