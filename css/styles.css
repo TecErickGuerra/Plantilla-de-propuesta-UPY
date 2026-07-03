@@ -139,6 +139,33 @@ body {
   border-radius: 12px;
 }
 
+.career-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.career-card article {
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.career-card:hover article,
+.career-card:focus-visible article {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+  box-shadow: 0 10px 24px rgba(93, 12, 139, 0.12);
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
 .section-header {
   margin-bottom: 1rem;
 }
@@ -276,6 +303,123 @@ body {
   color: var(--white);
 }
 
+.career-hero {
+  min-height: 50vh;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.18);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.career-overview {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.2rem;
+  margin-block: 2rem;
+}
+
+.career-card-large,
+.career-card-side,
+.info-card {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+.career-card-large h2,
+.career-card-side h3,
+.info-card h3 {
+  margin-bottom: 0.8rem;
+  color: var(--purple);
+}
+
+.check-list {
+  margin-top: 1rem;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.mini-stat {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.mini-stat:last-child {
+  border-bottom: 0;
+}
+
+.mini-stat strong {
+  display: block;
+  color: var(--orange);
+  font-size: 1.1rem;
+}
+
+.section-block {
+  margin-block: 2rem;
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 1rem;
+}
+
+.tab {
+  border: 1px solid #ddd;
+  background: #fff;
+  color: var(--black);
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+}
+
+.tab-panel {
+  background: linear-gradient(135deg, #fcf8ff 0%, #fffaf1 100%);
+  border: 1px solid #eedff8;
+  border-radius: 16px;
+  padding: 1.2rem 1.3rem;
+}
+
+.tab-panel h3 {
+  margin-bottom: 0.5rem;
+  color: var(--purple);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.info-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.info-card ul {
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
 .site-footer {
   background: var(--black);
   color: #fff;
@@ -306,6 +450,10 @@ body {
   
   .site-header .logo img { 
     max-height: 52px; 
+  }
+
+  .career-overview {
+    grid-template-columns: 1fr;
   }
 }
 
